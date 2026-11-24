@@ -8,11 +8,10 @@ machine whose generators play on their own while you turn the knobs, and that ha
 music AI to finish the song.
 
 [![License: Source-Available](https://img.shields.io/badge/license-source--available-informational)](LICENSE)
-![macOS](https://img.shields.io/badge/macOS-Apple%20silicon-black)
-![Windows · Linux](https://img.shields.io/badge/Windows%20·%20Linux-NVIDIA%20(experimental)-76b900)
+![ARM desktop](https://img.shields.io/badge/ARM%20desktop-tested-black)
+![x86_64 desktop](https://img.shields.io/badge/x86__64%20desktop-GPU%20(experimental)-76b900)
 
-Listen to music made with it on **[Fahrstuhlmusik](https://fahrstuhlmusik.maro-datacenter.de)** — the project's
-hobby showcase, where you can also share your own tracks.
+Listen to music made with it on the project's hobby showcase site, where you can also share your own tracks.
 
 ![Studio](docs/screenshots/studio.png)
 
@@ -28,7 +27,7 @@ hobby showcase, where you can also share your own tracks.
 | 🧬 **From your songs** | Upload 1–3 songs: your computer measures tempo, key, chords, groove, instrumentation, energy and structure, the AI writes a new song with their character — no melody or lyrics taken over. |
 | 🎲 **Dice** | Picks from 114 styles in 11 groups — from melodic techno to bossa nova, metal, film score — and writes a detailed idea, then renders right away. |
 | 🎶 **Music AI** | [ACE-Step 1.5](https://huggingface.co/ACE-Step/Ace-Step1.5) via [acestep.cpp](https://github.com/ServeurpersoCom/acestep.cpp) renders instruments, vocals and mix in one pass. |
-| 🎨 **Cover art** | FLUX.2 [klein] 4B (macOS) or Z-Image Turbo (Windows/Linux) paints a cover that fits the mood. |
+| 🎨 **Cover art** | FLUX.2 [klein] 4B (ARM desktop) or Z-Image Turbo (x86_64 desktop) paints a cover that fits the mood. |
 | 🔎 **Quality check** | A listening-judgement model ([Meta Audiobox Aesthetics](https://github.com/facebookresearch/audiobox-aesthetics)) rates every finished take on your computer. Weak takes are rendered again automatically (up to twice, your choice) and the best one is kept; discarded takes stay in `renders/_verworfen` so you can check the verdict. |
 | ⏱ **Long tracks** | Up to 10 minutes. Beyond 4 minutes the music AI gets unstable, so the studio renders a main part and then extends it section by section, continuing from the last 30 seconds and crossfading the seam. |
 | 🎚 **Mastering** | Quick knobs plus a parametric 8-band equalizer over the track's spectrum, a dynamic EQ against AI harshness, a de-esser and a glue compressor, mono bass, stereo width, fades and auto-loudness for streaming (−14 LUFS), −16 LUFS or club (−9 LUFS). Save your own presets, keep favourites, let “My sound” learn from your tracks, and give every new track your sound automatically — what you hear is what you export. |
@@ -56,7 +55,7 @@ hobby showcase, where you can also share your own tracks.
 | 🎛 **Knobs** | Click anywhere on a knob's arc and the value jumps there — nothing follows the mouse afterwards. For fine moves hold Shift and drag vertically, or use the mouse wheel; Alt-click restores the default. Knobs grow under the mouse. |
 | 🖥 **Full width** | The tab uses the whole monitor: from 1800 px tracks, editor and song sit side by side, and the on-screen keyboard shows as many octaves as fit — five (61 keys, like a common 61-key keyboard) on a wide screen. |
 | 🎼 **Patterns & song** | Eight patterns (1–16 bars) per project, piano roll and step grid, swing, quantize, undo. Chain patterns into a song. Up to 16 tracks with volume, pan, EQ, chorus and sends to a shared reverb and tempo-synced delay. |
-| 🎹 **MIDI** | Any class-compliant USB/MIDI keyboard: velocity, pitch bend, mod wheel, sustain pedal, volume fader, transport buttons in DAW mode, and *MIDI learn* for every knob. Web MIDI needs Chrome or Edge; without it (Safari) the computer keyboard plays (A W S E D … = C … C, Z/X octave). |
+| 🎹 **MIDI** | Any class-compliant USB/MIDI keyboard: velocity, pitch bend, mod wheel, sustain pedal, volume fader, transport buttons in DAW mode, and *MIDI learn* for every knob. Web MIDI needs a browser that supports it; without it the computer keyboard plays (A W S E D … = C … C, Z/X octave). |
 | 🎼 **AI songs on the instruments** | *Play* in the library (or *Song from the library* here) opens a song's MIDI image as a project: drums on the matching kit, Minimoog bass, Prophet chords, Minimoog melody, in parts of 16 bars, at the song's **measured** tempo (the music AI rarely hits the requested BPM exactly). |
 | ⏺ **Recording** | One-bar count-in, metronome, quantize to 1/4…1/32, overdub in a loop — every take can be undone. |
 | 🎵 **Create track** | Renders the arrangement faster than real time into a 24-bit/48 kHz WAV with a −1.5 dBFS limiter and puts it in the library. Projects are saved in the browser; back them up as a file. |
@@ -92,7 +91,7 @@ when the tab is in the background, and the offline render is sample-identical to
 | 🎛 **Global** | *Tone, Ambience, Filter, Envelope, Vibrato, Unison* on every sound generator — they know which controls of the current instrument to turn, so they work with every sound. |
 | 🧬 **Mutate** | A related variation of the sound, from subtle to extreme, always audible; every mutation is kept and ⟲ brings back the original. Also for the drum kit and the oscillator. |
 | 🌀 **Motion & more** | Frequency shifter (also opposed left/right), vibrato and ensemble on every generator; four crossfading **zones** on the oscillator; **granular** mic loop with freeze; arpeggio **ratchets, life, human feel**; **strummed** chords; **analog drift**. |
-| 🔌 **MIDI out** | Each generator can play an external device — music software via the Mac's IAC driver, or a hardware synth — on its own channel, timed ahead; the beat as GM drums; optional MIDI clock. Chrome or Edge. |
+| 🔌 **MIDI out** | Each generator can play an external device — music software via a virtual MIDI driver, or a hardware synth — on its own channel, timed ahead; the beat as GM drums; optional MIDI clock. Needs a browser with Web MIDI support. |
 | 🔗 **Fits in** | A generator you add takes the set's style, the others' loop length and an octave of its own, and can lock its rhythm to the kick, the bass, the chords or answer the melody (*Groove*). While the machine runs it comes in on the next bar, mixed in. |
 | ✋ **Record into any generator** | Beat, bass, chords, arpeggio, melody and the oscillator can play exactly what you played instead of their own pattern: press ● (or **R**), play on the on-screen keys, the computer keyboard or a MIDI keyboard, and each pass is snapped to the grid (1/4–1/32, triplets or free), timed as you heard it and looped from the next pass on — keep playing to add more (overdub), ● again to finish. ↶ takes back a pass, 🗑 clears, 📌 keeps the machine's pattern as yours. Drums sit on the keys as on a pad controller (C kick, D snare, F♯ hats …, labelled). With nothing playing there is a one-bar count-in. |
 | ⬜ **Empty set** | *+ New* starts empty; a generator added there waits for your playing. *Surprise me* keeps what you played, takes your tempo, reads key and chords from your notes and builds the rest around it. |
@@ -122,26 +121,26 @@ when the tab is in the background, and the offline render is sample-identical to
 
 ## Requirements
 
-| | macOS | Windows / Linux |
+| | ARM desktop | x86_64 desktop |
 |---|---|---|
-| Hardware | Apple silicon, M1 or newer, 16 GB RAM recommended (8 GB works with smaller models) | NVIDIA GPU, RTX 20xx or newer, 8 GB VRAM; driver ≥ 550 |
-| System | macOS 14 or newer | Windows 10/11 · Ubuntu/Debian x86_64 |
+| Hardware | ARM chip with unified memory (recent generation), 16 GB RAM recommended (8 GB works with smaller models) | discrete GPU with CUDA support (recent generation), 8 GB VRAM; driver ≥ 550 |
+| System | a current desktop OS release | a current Linux (Debian-based) or Windows 10/11 release |
 | Disk | about 25 GB (+1 GB for the optional quality check, +1.5 GB for the optional MIDI image, +2.6 GB — 5.3 GB with `--xl` — for the optional loop machine AI) | about 25 GB (+1 GB quality check, +1.5 GB MIDI image, +2.6/5.3 GB loop machine AI, all optional) |
-| Status | ✅ tested | ⚠️ experimental — built and checked in CI, not yet run on real NVIDIA hardware by the maintainer |
+| Status | ✅ tested | ⚠️ experimental — built and checked in CI, not yet run on real GPU hardware by the maintainer |
 
 ## Install
 
 1. Download the latest release ZIP (or `git clone` this repository) and unpack it.
 2. Run the installer for your system:
-   - **macOS:** double-click `install/macos/Install Manuwave Studio.command`
-     (Homebrew is installed if missing — macOS asks for your password once).
-   - **Windows:** double-click `install\windows\Install Manuwave Studio.bat`.
-   - **Linux:** `./install/linux/install.sh`
+   - **ARM desktop (macos folder):** double-click `install/macos/Install Manuwave Studio.command`
+     (the package manager is installed if missing — the OS asks for your password once).
+   - **windows folder:** double-click `install\windows\Install Manuwave Studio.bat`.
+   - **Linux folder:** `./install/linux/install.sh`
 3. The installer downloads everything from the original sources (about 15–20 GB of models), builds what needs
-   building, and creates a **Manuwave Studio** launcher (Desktop on macOS/Windows, app menu on Linux).
+   building, and creates a **Manuwave Studio** launcher (desktop icon, or app menu on Linux).
    Interrupted? Just run it again — downloads resume and finished steps are skipped.
 
-Everything lives in `~/ManuwaveStudio` (`%USERPROFILE%\ManuwaveStudio` on Windows). Your music is stored there
+Everything lives in `~/ManuwaveStudio` (`%USERPROFILE%\ManuwaveStudio` on the Windows-folder variant). Your music is stored there
 under `renders/` and in your browser's library.
 
 <details><summary>Installer options</summary>
@@ -157,7 +156,7 @@ under `renders/` and in your browser's library.
 | `--no-start` | don't start the app at the end |
 | `--home DIR` | install somewhere else (must be inside your home folder) |
 
-Windows: `-Lm`, `-Xl`, `-SkipWriter`, `-SkipImage`, `-SkipQa`, `-SkipMidi`, `-SkipLoopAi`, `-NoStart`.
+Windows-folder variant: `-Lm`, `-Xl`, `-SkipWriter`, `-SkipImage`, `-SkipQa`, `-SkipMidi`, `-SkipLoopAi`, `-NoStart`.
 </details>
 
 ## Update
@@ -186,9 +185,9 @@ merge. Clone the repository again (or `git fetch origin && git reset --hard orig
   bridge, and starts either of them again if it stops. Closing it stops everything.
 - **🔴 App not responding** at the top right means the app is not running: open the start window again. The page
   carries on by itself once it's back.
-- **Logs** are in `~/ManuwaveStudio` (`%USERPROFILE%\ManuwaveStudio` on Windows): `app.log`, `bridge.log`, and
+- **Logs** are in `~/ManuwaveStudio` (`%USERPROFILE%\ManuwaveStudio` on the Windows-folder variant): `app.log`, `bridge.log`, and
   `app.restart.log` / `bridge.restart.log` after a restart. They help when you report a problem.
-- **Windows installs before 3.24.1** could not run in Windows PowerShell 5.1. Download 3.24.1 and run the installer
+- **Windows-folder installs before 3.24.1** could not run in the older built-in shell (5.1). Download 3.24.1 and run the installer
   again — finished steps are skipped.
 
 ## How it works
@@ -217,13 +216,13 @@ Nothing listens on your network — everything binds to `127.0.0.1`.
   contains ready-to-tick AI credits. Some platforms and music libraries don't accept AI-generated music — check
   their rules first.
 - **Self-played tracks** (*Make your own*, or recorded in the loop machine) are your own work: the tags, the release
-  package and Fahrstuhlmusik say “self-played”, and only the cover is declared as AI.
+  package and the showcase site say “self-played”, and only the cover is declared as AI.
 - **AI takes over** results are AI tracks — the note records which part is yours (your bars or your voice).
 - This is not legal advice.
 
 ## Uninstall
 
-Quit the launcher, then delete `~/ManuwaveStudio` (and on macOS, optionally, the Homebrew packages listed in
+Quit the launcher, then delete `~/ManuwaveStudio` (and, on the ARM desktop variant, optionally the packages listed in
 `install/macos/install.sh`). Nothing else is installed.
 
 ## Licence
