@@ -3,6 +3,13 @@
 All notable changes to Manuwave Studio. Versions follow the app (`server.py`); the bridge that runs on your
 computer has its own number, given in brackets. Dates are ISO (YYYY-MM-DD).
 
+## [Unreleased]
+
+### Added
+- Standard security headers on every response: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
+  `Referrer-Policy: same-origin` and a baseline CSP (`frame-ancestors`, `base-uri`, `object-src`, `form-action`).
+  Scripts, workers, blob: URLs and audio playback are not restricted.
+
 ## 3.29.1 — 2026-11-11 (bridge 3.23.0, unchanged)
 
 ### Changed

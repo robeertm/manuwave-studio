@@ -1153,6 +1153,16 @@ class Pairing:
 PAIRING = Pairing()
 
 
+SECURITY_HEADERS = (
+    ("X-Content-Type-Options", "nosniff"),
+    ("X-Frame-Options", "DENY"),
+    # same-origin (not no-referrer): POSTs keep a real Origin for the same-origin checks
+    ("Referrer-Policy", "same-origin"),
+    ("Content-Security-Policy",
+     "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"),
+)
+
+
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
         super().__init__(*a, directory=WEB, **k)
@@ -1168,6 +1178,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if not getattr(self, "_cc", False):
             self.send_header("Cache-Control", "no-cache")
         self._cc = False
+        # Baseline security headers on every response. The CSP is deliberately limited to the directives that
+        # cannot break inline scripts, workers, blob: or audio playback (no script-src / media-src / worker-src).
+        for k, v in SECURITY_HEADERS:
+            self.send_header(k, v)
         super().end_headers()
 
     # ---- Helpers ----------------------------------------------------------
